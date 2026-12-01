@@ -1,9 +1,7 @@
 name: Compilar APK Android
 
 on:
-  # Permite ejecutar la compilación manualmente con un botón en GitHub
   workflow_dispatch:
-  # También compila automáticamente cada vez que subas cambios a la rama main
   push:
     branches: [ "main" ]
 
@@ -29,17 +27,16 @@ jobs:
           distribution: "temurin"
           java-version: "17"
 
-      # 4. Prepara Flutter estable (con caché para que las siguientes veces sea rápido)
-      - name: Configurar Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: "stable"
-          cache: true
+      # 4. Instala utilidades del sistema para que Flet descargue su Flutter SDK
+      - name: Instalar dependencias de sistema
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y curl unzip xz-utils
 
-      # 5. Instala Flet y compila el APK
+      # 5. Instala Flet y deja que Flet gestione su propia versión exacta de Flutter
       - name: Instalar Flet y generar APK
         run: |
-          pip install flet
+          pip install --upgrade flet
           flet build apk --verbose
 
       # 6. Guarda el APK generado para que puedas descargarlo
