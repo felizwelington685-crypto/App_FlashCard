@@ -37,7 +37,8 @@ jobs:
       - name: Instalar Flet y generar APK
         run: |
           pip install --upgrade flet
-          flet build apk --verbose
+          yes | flet build apk --verbose
+
 
       # 6. Guarda el APK generado para que puedas descargarlo
       - name: Subir APK como artefacto
