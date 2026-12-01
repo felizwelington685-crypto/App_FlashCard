@@ -1,0 +1,17 @@
+[project]
+name = "flashcards_app"
+version = "1.0.0"
+description = "App de estudio con flashcards y carpetas"
+requires-python = ">=3.9"
+dependencies = [
+    "flet",
+]
+
+[tool.flet]
+org = "com.welington"
+product = "Flashcards"
+company = "Welington"
+copyright = "Copyright (C) 2026"
+
+[tool.flet.app]
+path = "."
